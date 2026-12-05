@@ -110,7 +110,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name:     "Implexa plugin ${{ steps.version.outputs.tag }}"
+          name:     "Tukido plugin ${{ steps.version.outputs.tag }}"
           body_path: release_notes.md
           draft:     false
           prerelease: false
