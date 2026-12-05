@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.7
+
+- Use Tukido in the Claude plugin description and documentation.
+
 ## 0.36.6
 
 - Remove fixed legacy Implexa credential names from the macOS per-login

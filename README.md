@@ -1,6 +1,6 @@
-# Implexa — Agents that run on their own.
+# Tukido — Agents that run on their own.
 
-> **Build, run, and approve agents in the Implexa app. Claude runs them in the background — on demand or on a schedule. Compatible with the [agentskills.io](https://agentskills.io) open standard — your agents run in Claude Code, Cursor, Gemini CLI, and 30+ more agents.**
+> **Build, run, and approve agents in the Tukido app. Claude runs them in the background — on demand or on a schedule. Compatible with the [agentskills.io](https://agentskills.io) open standard — your agents run in Claude Code, Cursor, Gemini CLI, and 30+ more agents.**
 
 [![Built on agentskills.io](https://img.shields.io/badge/Built%20on-agentskills.io-22c55e?style=flat-square)](https://agentskills.io)
 [![MIT plugin](https://img.shields.io/badge/Plugin-MIT-blue?style=flat-square)](https://github.com/Implexa-Inc/implexa-claude-plugin/blob/main/LICENSE)
@@ -10,7 +10,7 @@
 curl -fsSL https://core.implexa.ai/install.sh | bash
 ```
 
-One paste, ~30 seconds. Browser opens for sign-up / sign-in, you approve, and the plugin installs its versioned local MCP transport. Implexa Desktop keeps the account credential and authorizes Claude through a short-lived local broker; no API key is placed in MCP configuration and no runtime npm download is used.
+One paste, ~30 seconds. Browser opens for sign-up / sign-in, you approve, and the plugin installs its versioned local MCP transport. Tukido Desktop keeps the account credential and authorizes Claude through a short-lived local broker; no API key is placed in MCP configuration and no runtime npm download is used.
 
 Free forever. No credit card. MIT-licensed plugin · hosted service.
 
@@ -20,9 +20,9 @@ Free forever. No credit card. MIT-licensed plugin · hosted service.
 
 ## What it does
 
-Implexa is **app-first**: you build, run, approve, and schedule your agents in the [Implexa app](https://app.implexa.ai), and Claude runs them in the background.
+Tukido is **app-first**: you build, run, approve, and schedule your agents in the [Tukido app](https://app.implexa.ai), and Claude runs them in the background.
 
-Describe a recurring job in plain language and Implexa builds a ready-to-run **agent** — or finds the best-fit one from a 40,000+ cross-vendor catalog (Anthropic, Cursor, Smithery, ClawHub, Skills.sh, GitHub, and more), each built on verified open-source modules (license-safe, provenance-checked, advisory-scanned). Every agent is:
+Describe a recurring job in plain language and Tukido builds a ready-to-run **agent** — or finds the best-fit one from a 40,000+ cross-vendor catalog (Anthropic, Cursor, Smithery, ClawHub, Skills.sh, GitHub, and more), each built on verified open-source modules (license-safe, provenance-checked, advisory-scanned). Every agent is:
 
 - **Runnable** — on demand from the app, or on a schedule that delivers to your dashboard, email, or Slack
 - **Approvable** — when an agent pauses before a consequential step (publish, send, spend), it holds for your one-tap approval
@@ -55,7 +55,7 @@ Verify the connection:
 /implexa:help
 ```
 
-You should see how Implexa works + your current credit balance + plan tier.
+You should see how Tukido works + your current credit balance + plan tier.
 
 ### 3. Build your first agent
 
@@ -65,7 +65,7 @@ Open the app at [app.implexa.ai](https://app.implexa.ai) and describe a recurrin
 Build me an agent that drafts a weekly market report
 ```
 
-Implexa composes the agent from verified components. From the app you can run it on demand, put it on a schedule, and approve runs that pause for your sign-off.
+Tukido composes the agent from verified components. From the app you can run it on demand, put it on a schedule, and approve runs that pause for your sign-off.
 
 ### 4. Run it anywhere
 
@@ -75,18 +75,18 @@ Run on demand or on a schedule; results land on your dashboard (and Slack/email 
 
 ## The agent catalog flywheel
 
-Every team has a few power users with integrations already wired up (HubSpot, Salesforce, Linear, GitHub, Apollo, Coresignal, etc.). Implexa turns their expertise into portable agents the rest of the org can run.
+Every team has a few power users with integrations already wired up (HubSpot, Salesforce, Linear, GitHub, Apollo, Coresignal, etc.). Tukido turns their expertise into portable agents the rest of the org can run.
 
 ```
 1. Power user connects tools to Claude
    ↓
 2. They build an agent that uses those tools
    ↓
-3. Implexa captures the tool chain in the agent
+3. Tukido captures the tool chain in the agent
    ↓
 4. A teammate runs the agent from the app
    ↓
-5. If the teammate is missing a required tool, Implexa surfaces an install hint
+5. If the teammate is missing a required tool, Tukido surfaces an install hint
    ↓
 6. They install. Run the agent. Get the outcome.
 ```
@@ -97,16 +97,16 @@ Everyone in the org now has the power user's stack — without having to discove
 
 ## What's in the plugin
 
-The Implexa app is the control surface. The Claude plugin is the thin background runtime that lets Claude run your agents and stay in sync with the app. It ships:
+The Tukido app is the control surface. The Claude plugin is the thin background runtime that lets Claude run your agents and stay in sync with the app. It ships:
 
 | Component | What it does |
 |---|---|
-| `/implexa:help` | How Implexa works + your current credit balance + plan tier (the only user-typed command) |
+| `/implexa:help` | How Tukido works + your current credit balance + plan tier (the only user-typed command) |
 | `/implexa:run-scheduled` | Internal callback fired by Claude Code's scheduled-tasks runtime when a scheduled agent runs — not user-invocable |
 | Session hooks | Drain pending on-demand run requests at session start, and keep unattended runs from stalling on a permission prompt |
-| MCP wiring | Exposes the Implexa MCP tools to the model so natural-language asks ("build me an agent for X", "run my morning brief") route correctly |
+| MCP wiring | Exposes the Tukido MCP tools to the model so natural-language asks ("build me an agent for X", "run my morning brief") route correctly |
 
-Everything else — building, browsing, running, scheduling, approving, and sharing agents — lives in the [Implexa app](https://app.implexa.ai) or routes through the MCP tools when you ask in natural language. There's no slash-command surface to memorize.
+Everything else — building, browsing, running, scheduling, approving, and sharing agents — lives in the [Tukido app](https://app.implexa.ai) or routes through the MCP tools when you ask in natural language. There's no slash-command surface to memorize.
 
 ---
 

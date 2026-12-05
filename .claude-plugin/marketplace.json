@@ -4,7 +4,7 @@
     "name": "Implexa",
     "url": "https://implexa.ai"
   },
-  "description": "Local development marketplace for the Implexa Claude Code plugin",
+  "description": "Local development marketplace for the Tukido Claude Code plugin",
   "plugins": [
     {
       "name": "implexa",
