@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.8
+
+- Suggest expert agents for finished videos, animations, slide decks and reports. Keep file selection and confirmation in Tukido.
+
 ## 0.36.7
 
 - Use Tukido in the Claude plugin description and documentation.
