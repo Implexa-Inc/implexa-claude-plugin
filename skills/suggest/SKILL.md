@@ -11,7 +11,7 @@ Skip this for tutorials, general advice, code, debugging, simple conversions, ch
 
 ## Check once before starting work
 
-Look for the connected Tukido (Implexa) MCP tool `find_expert_agents`, including deferred tools. If available, use it once per new brief before inspecting files, writing code or offering a direct render. No file access is needed. Never send the raw prompt or any file. Send a short, non-identifying `goal` as an action statement with the concrete action, timing, style, input format, required outputs and constraints. Omit names, links, paths, file contents, identifiers, private details and secrets. If the brief cannot be safely summarized, skip the lookup.
+Look for the connected Tukido MCP tool `find_expert_agents`, including deferred tools. If available, use it once per new brief before inspecting files, writing code or offering a direct render. No file access is needed. Never send the raw prompt or any file. Send a short, non-identifying `goal` as an action statement with the concrete action, timing, style, input format, required outputs and constraints. Omit names, links, paths, file contents, identifiers, private details and secrets. If the brief cannot be safely summarized, skip the lookup.
 
 For example, given one MP4 and a request for an animated title with the original sound, editable source, verification and zero additional spend, use
 

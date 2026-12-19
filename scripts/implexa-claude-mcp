@@ -1,5 +1,5 @@
 #!/bin/sh
-# Secret-free Claude MCP transport. The Implexa Desktop app owns the account
+# Secret-free Claude MCP transport. The Tukido Desktop app owns the account
 # credential and publishes only a short-lived Unix-socket capability. This
 # bundled, versioned shim carries JSON-RPC bytes; it never downloads a runtime
 # and never reads, receives, or expands an API key.
@@ -9,7 +9,7 @@ LOCATOR="$HOME/.implexa/codex-mcp.current"
 UID_NOW="$(/usr/bin/id -u)"
 
 refuse() {
-  echo "Implexa MCP is unavailable. Open Implexa, sign in, then retry." >&2
+  echo "Tukido MCP is unavailable. Open Tukido Desktop, sign in, then retry." >&2
   exit 1
 }
 

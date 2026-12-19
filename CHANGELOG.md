@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.10
+
+- Show Tukido in Claude Code and guide Mac users through **Expert recommendations** in Desktop setup and Settings.
+- Keep existing plugin IDs, MCP connections and scheduled commands unchanged.
+
 ## 0.36.9
 
 - Check production options before planning videos, animations, decks and reports. Show the exact menu bar reference when Desktop supplies one. Keep the original review link on older versions.
@@ -33,13 +38,13 @@
   unrelated servers. The owner-only `implexa.env` remains for background hooks,
   not MCP authentication.
 
-All notable changes to the Implexa Claude Code plugin.
+All notable changes to the Tukido Claude Code plugin.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 > **Note:** the plugin is a thin wrapper that pins skills + slash commands and
-> ships a versioned local MCP transport authorized by the running Implexa app.
+> ships a versioned local MCP transport authorized by the running Tukido app.
 > Backend tool changes (new tools, fixes to existing tools) ship through the
 > backend deploy and propagate to all clients without a plugin release. Only
 > changes to skills, slash commands, README, or the npm proxy version pin

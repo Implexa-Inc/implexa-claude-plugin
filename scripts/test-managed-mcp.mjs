@@ -17,6 +17,22 @@ assert.deepEqual(manifest.mcpServers.implexa_managed.args,
   ['${CLAUDE_PLUGIN_ROOT}/scripts/implexa-claude-mcp']);
 assert.doesNotMatch(source, /IMPLEXA_API_KEY|@implexa\/mcp-server|\bnpx\b/);
 
+// The display name changes independently of the namespace used by schedules.
+const descriptor = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin/plugin.json'), 'utf8'));
+const marketplace = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin/marketplace.json'), 'utf8'));
+assert.equal(descriptor.name, 'implexa');
+assert.equal(descriptor.displayName, 'Tukido');
+assert.equal(descriptor.author.name, 'Tukido');
+assert.equal(marketplace.owner.name, 'Tukido');
+assert.equal(marketplace.plugins[0].displayName, descriptor.displayName);
+assert.equal(`${marketplace.plugins[0].name}@${marketplace.name}`, 'implexa@implexa');
+for (const file of ['README.md', 'skills/help/SKILL.md']) {
+  const guide = fs.readFileSync(path.join(root, file), 'utf8');
+  assert.match(guide, /Expert recommendations/);
+  assert.match(guide, /Settings → Connections → AI engines.*Manage on this Mac/);
+  assert.doesNotMatch(guide, /\bImplexa\b|curl\s|\bTerminal\b|\/hooks\b/);
+}
+
 const installer = fs.readFileSync(path.join(root, 'scripts', 'install-user-hooks.sh'), 'utf8');
 assert.doesNotMatch(installer, /mcpServers\.implexa\s*=|command:\s*"npx"|launchctl setenv IMPLEXA_API_KEY/);
 assert.match(installer, /remove-legacy-claude-mcp\.sh/);
@@ -62,11 +78,11 @@ try {
   offline.stderr.on('data', (chunk) => { offlineError += chunk; });
   const offlineCode = await new Promise((resolve) => offline.once('close', resolve));
   assert.equal(offlineCode, 1);
-  assert.match(offlineError, /Open Implexa, sign in/);
+  assert.match(offlineError, /Open Tukido Desktop, sign in/);
 } finally {
   await new Promise((resolve) => server.close(resolve));
   fs.rmSync(capabilityRoot, { recursive: true, force: true });
   fs.rmSync(tempHome, { recursive: true, force: true });
 }
 
-process.stdout.write('managed Claude MCP: 8/8 passed\n');
+process.stdout.write('Tukido branding and managed Claude MCP checks passed\n');

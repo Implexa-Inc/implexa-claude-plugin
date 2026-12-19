@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Implexa user-hooks installer
+# Tukido user-hooks installer
 # ──────────────────────────────────────────────────────────────────────────
 # Run with:
 #   curl -sL https://raw.githubusercontent.com/Implexa-Inc/implexa-claude-plugin/main/scripts/install-user-hooks.sh | bash
@@ -10,13 +10,13 @@
 #   2. Reads IMPLEXA_API_KEY from env or prompts you for one
 #   3. Writes ~/.claude/implexa.env       — config file (chmod 600)
 #   4. Removes the retired duplicate direct MCP definition
-#   5. Prunes any retired user-level Implexa hooks from settings.json
+#   5. Prunes any retired user-level Tukido hooks from settings.json
 #      (the old ambient-capture + recommender launchers)
-#   6. Auto-installs and enables the Implexa plugin in Claude Code
+#   6. Auto-installs and enables the Tukido plugin in Claude Code
 #   7. Backs up your previous settings.json
 #
-# Implexa is app-first: you build, run, approve, and schedule agents in the
-# Implexa app, and Claude runs them in the background. The plugin's own
+# Tukido is app-first: you build, run, approve, and schedule agents in the
+# Tukido app, and Claude runs them in the background. The plugin's own
 # background hooks (queue drain on session start, permission-stall safety)
 # ship in the plugin's hooks/hooks.json and load directly — this script does
 # NOT install any user-level prompt/tool hooks. Earlier versions wired an
@@ -84,21 +84,19 @@ ensure_brew() {
 
   warn "Homebrew is required to install missing dependencies."
   echo "    Homebrew is the standard macOS package manager. It's used to install"
-  echo "    jq if missing. The Implexa MCP transport itself needs no npm runtime."
+  echo "    jq if missing. The Tukido MCP transport itself needs no npm runtime."
   echo "    First-time install: ~5 minutes, will prompt for your Mac password."
   echo ""
 
   if [ ! -r /dev/tty ]; then
-    err "No terminal available to prompt. Install Homebrew manually from https://brew.sh"
+    err "Homebrew needs confirmation. See https://brew.sh for installation help."
     return 1
   fi
   echo -n "Install Homebrew now? [Y/n]: "
   local confirm
   read -r confirm < /dev/tty
   if [[ "$confirm" =~ ^[Nn]$ ]]; then
-    err "Aborted. To install Homebrew manually:"
-    echo "    /bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
-    echo "    Then re-run this script."
+    err "Homebrew installation canceled. Learn more at https://brew.sh"
     return 1
   fi
 
@@ -116,13 +114,13 @@ ensure_brew() {
     ok "Homebrew installed at $(command -v brew)"
     return 0
   else
-    err "Homebrew install ran but brew is not in PATH. Open a new terminal and re-run."
+    err "Homebrew is still unavailable. Check its installation before trying again."
     return 1
   fi
 }
 
 echo ""
-echo "${C_BOLD}🔧 Implexa user-hooks installer${C_RESET}"
+echo "${C_BOLD}🔧 Tukido user-hooks installer${C_RESET}"
 echo ""
 
 # ─── 1. Ensure ~/.claude exists ────────────────────────────────────────
@@ -208,10 +206,10 @@ if [ -z "$API_KEY" ] && [ -n "${IMPLEXA_INSTALL_TOKEN:-}" ]; then
   if [ -z "$API_KEY" ]; then
     err "Failed to redeem install token: ${REDEEM_ERROR:-unknown error}"
     err "Tokens expire after 10 min and are single-use."
-    err "Get a fresh install command at https://app.implexa.ai/install"
+    err "Open Tukido Desktop and reconnect Claude Code in Settings."
     exit 1
   fi
-  ok "Token redeemed — got a fresh API key (${API_KEY:0:13}...)"
+  ok "Tukido sign-in approved."
 fi
 
 # ── Path 2: Device-auth flow (browser login from terminal) ───────────
@@ -271,17 +269,17 @@ if [ -z "$API_KEY" ] && [ -r /dev/tty ]; then
           ;;
         denied)
           echo ""
-          err "You denied this login request. Run the install command again if that wasn't intentional."
+          err "You denied this login request. You can reconnect from Tukido Desktop."
           exit 1
           ;;
         expired)
           echo ""
-          err "Login session expired (${EXPIRES_IN}s timeout). Run the install command again."
+          err "Login session expired (${EXPIRES_IN}s timeout). Reconnect from Tukido Desktop."
           exit 1
           ;;
         consumed)
           echo ""
-          err "Login session already used. Run the install command again to start fresh."
+          err "Login session already used. Reconnect from Tukido Desktop."
           exit 1
           ;;
         pending|"")
@@ -299,7 +297,7 @@ if [ -z "$API_KEY" ] && [ -r /dev/tty ]; then
 
     if [ -z "$API_KEY" ]; then
       echo ""
-      err "Timed out waiting for browser approval. Run the install command again."
+      err "Timed out waiting for browser approval. Reconnect from Tukido Desktop."
       exit 1
     fi
 
@@ -317,15 +315,12 @@ fi
 # /cli-auth/start, etc.). Same behavior as the original install script.
 if [ -z "$API_KEY" ]; then
   if [ ! -r /dev/tty ]; then
-    err "No API key provided and no terminal available to prompt."
-    err "Either set IMPLEXA_API_KEY first, or download the script and run it directly:"
-    echo "    curl -O https://raw.githubusercontent.com/Implexa-Inc/implexa-claude-plugin/main/scripts/install-user-hooks.sh"
-    echo "    bash install-user-hooks.sh"
+    err "Sign in to Tukido Desktop and connect Claude Code in Settings → Connections → AI engines."
     exit 1
   fi
   echo ""
-  echo "${C_BOLD}Enter your Implexa API key (imp_live_...):${C_RESET}"
-  echo "Get one at https://app.implexa.ai/install"
+  echo "${C_BOLD}Enter your Tukido API key (imp_live_...):${C_RESET}"
+  echo "Manage keys at https://app.implexa.ai/settings/api-keys"
   echo -n "API key: "
   read -r API_KEY < /dev/tty
   echo ""
@@ -350,9 +345,9 @@ fi
 
 # ─── 6. Write config file (with restrictive permissions) ───────────────
 cat > "$CONFIG" << EOF
-# Implexa config — auto-generated by install-user-hooks.sh
+# Tukido config — auto-generated by install-user-hooks.sh
 # Holds your API key + API URL for the plugin's background hooks only. The MCP
-# server does not read this file: it uses Implexa Desktop's revocable local
+# server does not read this file: it uses Tukido Desktop's revocable local
 # broker, so no account credential enters Claude's MCP configuration.
 export IMPLEXA_API_KEY="$API_KEY"
 export IMPLEXA_API_URL="https://core.implexa.ai"
@@ -366,8 +361,8 @@ ok "Wrote config: $CONFIG (chmod 600 — only you can read it)"
 # has one audited implementation rather than a second inline JSON rewrite.
 DESKTOP_CFG="$HOME/Library/Application Support/Claude/claude_desktop_config.json"
 
-# ─── 7+8. Migrate: prune retired user-level Implexa hooks ──────────────
-# Implexa is app-first now. Earlier versions installed two USER-LEVEL hooks
+# ─── 7+8. Migrate: prune retired user-level Tukido hooks ──────────────
+# Tukido is app-first now. Earlier versions installed two USER-LEVEL hooks
 # here: an ambient capture launcher (~/.claude/implexa-hook.sh) under
 # UserPromptSubmit/Stop/PostToolUse, and an ambient recommender
 # (~/.claude/implexa-recommend.sh) under UserPromptSubmit. Both are retired.
@@ -396,7 +391,7 @@ if jq --arg c1 "$HOOK_LAUNCHER_CMD" --arg c2 "$RECOMMEND_LAUNCHER_CMD" '
   else . end
 ' "$SETTINGS" > "$TMP_SETTINGS" 2>/dev/null && [ -s "$TMP_SETTINGS" ]; then
   mv "$TMP_SETTINGS" "$SETTINGS"
-  ok "Pruned any retired Implexa user-level hooks from settings.json"
+  ok "Pruned any retired Tukido user-level hooks from settings.json"
 else
   rm -f "$TMP_SETTINGS"
   warn "Could not prune legacy hooks from $SETTINGS (it may already be clean)."
@@ -410,7 +405,7 @@ for _legacy in "$LAUNCHER" "$CLAUDE_DIR/implexa-recommend.sh"; do
 done
 
 # ─── 8b. Bump MCP_TOOL_TIMEOUT in settings.json (idempotent) ───────────
-# Implexa's finalize step (Anthropic Haiku writes a 6000-8000 token SKILL.md
+# Tukido's finalize step (Anthropic Haiku writes a 6000-8000 token SKILL.md
 # after a recording wraps) routinely takes 30-90s for rich skills. Claude
 # Code's bundled MCP SDK caps tool calls at the default 60000ms, which
 # surfaces as "MCP error -32001: Request timeout" — purely cosmetic
@@ -448,7 +443,7 @@ fi
 
 
 # ─── 8e. SkillRank phase A — data-collection consent ───────────────────
-# Implexa's recommender gets dramatically better with three signals on
+# Tukido's recommender gets dramatically better with three signals on
 # top of semantic match (tool stack overlap, work-signature similarity,
 # outcome attribution). Two of those are low-sensitivity and default on.
 # One — work signature for cohort matching — is more sensitive and
@@ -546,7 +541,7 @@ run_consent_flow() {
   echo ""
   echo "${C_BOLD}🧠 SkillRank data preferences${C_RESET}"
   echo ""
-  echo "implexa learns from how you work to make recommendations better over time."
+  echo "Tukido can use your preferences to improve recommendations."
   echo "this is optional. you can change these any time at app.implexa.ai/settings/data."
   echo ""
   echo "${C_BOLD}defaults${C_RESET} (low-sensitivity, default on):"
@@ -555,7 +550,7 @@ run_consent_flow() {
   echo ""
   echo "${C_BOLD}cohort matching${C_RESET} (more sensitive, default OFF):"
   echo "  ☐ enable cohort matching                — anonymized work signature shared across users"
-  echo "    your recommendations get 3x better, but only with your explicit yes"
+  echo "    this sharing stays off unless you choose to enable it"
   echo ""
 
   # Non-interactive (curl|bash without a tty): write defaults silently.
@@ -586,7 +581,7 @@ run_consent_flow() {
 
 run_consent_flow || warn "Consent flow skipped (the rest of the install is fine; defaults take effect)."
 
-# ─── 8c. Auto-install the Implexa plugin (Claude Code CLI) ─────────────
+# ─── 8c. Auto-install the Tukido plugin (Claude Code CLI) ─────────────
 # Mimics what /plugin marketplace add + /plugin install do internally, so
 # users don't have to type those two commands inside Claude Code. After
 # this, the user pastes one curl and is fully connected.
@@ -615,10 +610,8 @@ INSTALLED_PLUGINS="$PLUGINS_DIR/installed_plugins.json"
 PLUGIN_REPO_URL="https://github.com/Implexa-Inc/implexa-claude-plugin.git"
 
 print_plugin_fallback() {
-  warn "Couldn't auto-install the Implexa plugin into Claude Code."
-  echo "    Run these two commands inside Claude Code instead:"
-  echo "      /plugin marketplace add Implexa-Inc/implexa-claude-plugin"
-  echo "      /plugin install implexa@Implexa-Inc/implexa-claude-plugin"
+  warn "Couldn't auto-install the Tukido plugin into Claude Code."
+  echo "    Open Tukido Desktop → Settings → Connections → AI engines and choose Manage on this Mac."
   echo ""
 }
 
@@ -628,12 +621,12 @@ install_implexa_plugin() {
 
   # ── 1. Clone or refresh the marketplace repo ──
   if [ -d "$MARKETPLACE_PATH/.git" ]; then
-    info "Updating Implexa plugin marketplace..."
+    info "Updating Tukido plugin marketplace..."
     if ! (cd "$MARKETPLACE_PATH" && git fetch --quiet origin main && git reset --hard --quiet origin/main); then
       warn "git refresh failed in $MARKETPLACE_PATH (keeping existing copy)"
     fi
   else
-    info "Cloning Implexa plugin marketplace..."
+    info "Cloning Tukido plugin marketplace..."
     if ! git clone --quiet --depth 1 "$PLUGIN_REPO_URL" "$MARKETPLACE_PATH"; then
       err "git clone failed (network issue?)"
       return 1
@@ -703,11 +696,11 @@ install_implexa_plugin() {
   # supported command to repair fresh installs, upgrades, and previously
   # disabled plugins; never patch Claude's activation map ourselves.
   if ! "$MARKETPLACE_PATH/scripts/ensure-plugin-enabled.sh"; then
-    err "Plugin files were installed, but Claude did not enable implexa@implexa"
+    err "Claude installed the Tukido plugin files but did not enable the plugin."
     return 1
   fi
 
-  ok "Implexa plugin installed and enabled (v$version)"
+  ok "Tukido plugin installed and enabled (v$version)"
   return 0
 }
 
@@ -718,7 +711,7 @@ elif [ -x "$MARKETPLACE_PATH/scripts/remove-legacy-claude-mcp.sh" ]; then
     cp "$DESKTOP_CFG" "$DESKTOP_CFG.implexa-backup-$(date +%s)"
   fi
   "$MARKETPLACE_PATH/scripts/remove-legacy-claude-mcp.sh" "$DESKTOP_CFG"
-  ok "Removed retired duplicate Implexa MCP definitions"
+  ok "Removed retired duplicate Tukido MCP definitions"
 fi
 
 # ─── 9. Smoke test ─────────────────────────────────────────────────────
@@ -736,12 +729,12 @@ PLUGIN_HOOK=$(
   } | head -n 1
 )
 if [ -z "$PLUGIN_HOOK" ]; then
-  warn "Implexa plugin not found in either install location:"
+  warn "Tukido plugin not found in either install location:"
   echo "    - $HOME/.claude/plugins/cache/implexa/implexa/  (Claude Code CLI)"
   echo "    - $HOME/Library/Application Support/Claude/local-agent-mode-sessions/.../rpm/plugin_.../  (Claude Desktop)"
   echo ""
   echo "    The hook config is in place; the managed MCP transport arrives with the plugin."
-  echo "    If you've already installed the Implexa plugin in Claude Desktop"
+  echo "    If you've already installed the Tukido plugin in Claude Desktop"
   echo "    (Customize → Personal plugins → Add marketplace → Install) but still see this,"
   echo "    please report it: https://github.com/Implexa-Inc/implexa-claude-plugin/issues"
 else
@@ -751,7 +744,7 @@ fi
 if "$MARKETPLACE_PATH/scripts/ensure-plugin-enabled.sh"; then
   ok "Plugin enabled in Claude"
 else
-  err "Plugin is installed but not enabled. Run: claude plugin enable implexa@implexa --scope user"
+  err "Claude has not enabled the Tukido plugin. Check Claude Code under Manage on this Mac in Tukido Desktop."
   exit 1
 fi
 
@@ -764,7 +757,7 @@ fi
 if jq empty "$SETTINGS" >/dev/null 2>&1; then
   ok "settings.json is valid JSON"
 else
-  err "settings.json is not valid JSON after patching. Restore the backup: cp $BACKUP $SETTINGS"
+  err "Claude settings could not be verified. The backup is at $BACKUP."
   exit 1
 fi
 
@@ -772,23 +765,11 @@ fi
 echo ""
 echo "${C_BOLD}${C_GREEN}🎉 Setup complete.${C_RESET}"
 echo ""
-echo "${C_BOLD}Next steps:${C_RESET}"
-echo "  1. ${C_BOLD}Fully quit Claude${C_RESET} if it's already running"
-echo "     (Cmd+Q on Mac — closing windows isn't enough; plugin/MCP load on launch)"
-echo "  2. Launch Claude Code: ${C_BOLD}claude${C_RESET}"
-echo "  3. Run ${C_BOLD}/implexa:help${C_RESET} to verify everything's wired"
-echo "     You should see how Implexa works + your credit balance"
-echo "  4. Build your first agent at ${C_BOLD}https://app.implexa.ai${C_RESET}"
-echo "     (or just ask Claude: \"build me an agent that …\")"
-echo ""
-echo "${C_BOLD}Claude Desktop / Cowork users:${C_RESET}"
-echo "  If the plugin is not visible after restart, add it from Customize → Personal"
-echo "  plugins → Add marketplace → https://github.com/Implexa-Inc/implexa-claude-plugin"
-echo "  The managed MCP transport is part of that plugin; no second server entry is needed."
-echo ""
-echo "Implexa is app-first: build, run, approve, and schedule your agents at"
-echo "https://app.implexa.ai — Claude runs them in the background."
+echo "Open Tukido Desktop and sign in. Keep it open while you use Claude Code."
+echo "After your current work finishes, start a new Claude Code session."
+echo "Ask Claude to find an expert agent for a report, deck, animation or video."
+echo "To check Expert recommendations, open Settings → Connections → AI engines"
+echo "in Tukido Desktop and choose Manage on this Mac."
 echo ""
 echo "Settings backup saved at: $BACKUP"
-echo "(In case you ever need to restore: cp $BACKUP $SETTINGS)"
 echo ""
