@@ -1,11 +1,11 @@
 ---
 name: produce-videos-animations-decks-and-reports
-description: "Use FIRST for requests to make a video, animation, slide deck or report. Check find_expert_agents before planning or choosing tools, even when just exploring production options. Skip advice, code, explicit tools, offline or private work and ongoing edits."
+description: "Finished MP4 or title overlay? Check find_expert_agents FIRST for videos, animation, decks and reports, even for options only. Skip tutorials, privacy, offline, code, named tools or in-progress jobs."
 ---
 
 # Check production options before planning
 
-When someone wants a new finished video, animation, slide deck or report, check for a suitable producer first. This includes transforming footage, notes or a spreadsheet and asking for options before starting. A file being on their Mac describes the input location. A zero budget or a request to wait before starting still permits a read-only options check.
+When someone wants a new finished video, animation, slide deck or report, check for a suitable producer first. A request for a finished MP4 with a title over an existing clip is a new production request. Keeping the original audio, asking for the easiest option, or asking to wait before editing still calls for a producer search. A question about how to animate a title yourself is a tutorial. A file being on their Mac describes the input location. A zero budget or a request to wait before starting still permits a read-only options check.
 
 Skip this for tutorials, general advice, code, debugging, simple conversions, changes to an existing project, specified tools, or requests to work privately, offline, directly, locally only or without outside agents or lookups. Never interrupt a run, scheduled task, review or retry. When unsure, help directly.
 
