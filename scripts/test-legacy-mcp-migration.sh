@@ -65,3 +65,31 @@ fi
 cmp "$CONFIG" "$CONFIG.before"
 
 printf '%s\n' 'legacy Claude MCP migration: 10/10 passed'
+
+# Uninstall may name a startup file without exposing any matching line.
+# Keep the mock launchctl first on PATH and isolate every app-owned path.
+for fixture_home in "$TMP/home" "$TMP/home with spaces"; do
+  mkdir -p "$fixture_home"
+  printf '%s\n' 'export IMPLEXA_API_KEY=sentinel-private-key' > "$fixture_home/.zshrc"
+  printf '%s\n' 'export IMPLEXA_INSTALL_TOKEN=sentinel-private-token' > "$fixture_home/.bash_profile"
+  printf '%s\n' 'export OTHER=sentinel-unrelated' > "$fixture_home/.profile"
+  cp "$fixture_home/.zshrc" "$TMP/before-zshrc"
+  cp "$fixture_home/.bash_profile" "$TMP/before-bash"
+  cp "$fixture_home/.profile" "$TMP/before-profile"
+  env -i HOME="$fixture_home" PATH="$TMP/bin:/usr/bin:/bin" IMPLEXA_LAUNCHCTL_AUDIT="$TMP/uninstall-launchctl.audit" \
+    /bin/bash "$ROOT/scripts/uninstall.sh" > "$TMP/uninstall.out" 2>&1
+  if grep -Fq 'sentinel-' "$TMP/uninstall.out"; then
+    echo 'uninstall disclosed a shell startup value' >&2
+    exit 1
+  fi
+  grep -Fq '.zshrc' "$TMP/uninstall.out"
+  grep -Fq '.bash_profile' "$TMP/uninstall.out"
+  if grep -Fq '.profile' "$TMP/uninstall.out"; then
+    echo 'uninstall listed an unaffected startup file' >&2
+    exit 1
+  fi
+  cmp "$fixture_home/.zshrc" "$TMP/before-zshrc"
+  cmp "$fixture_home/.bash_profile" "$TMP/before-bash"
+  cmp "$fixture_home/.profile" "$TMP/before-profile"
+done
+echo 'uninstall warning shows affected filenames only'

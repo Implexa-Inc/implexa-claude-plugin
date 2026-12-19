@@ -4,6 +4,7 @@
 
 - Show Tukido in Claude Code and guide Mac users through **Expert recommendations** in Desktop setup and Settings.
 - Keep existing plugin IDs, MCP connections and scheduled commands unchanged.
+- The uninstaller lists affected shell startup filenames without printing credential values.
 
 ## 0.36.9
 
