@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.9
+
+- Check production options before planning videos, animations, decks and reports. Show the exact menu bar reference when Desktop supplies one. Keep the original review link on older versions.
+
 ## 0.36.8
 
 - Suggest expert agents for finished videos, animations, slide decks and reports. Keep file selection and confirmation in Tukido.

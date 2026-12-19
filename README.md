@@ -18,6 +18,14 @@ Free forever. No credit card. MIT-licensed plugin · hosted service.
 
 ---
 
+## Ask for a finished file
+
+Try “Turn my walkthrough into a 40-second vertical house tour with captions. Show me my options first.” The plugin guides the assistant to check for a suitable expert before planning. The check sends a short description and format hints to Tukido. It requires no file, paid operation or new job. Ask for offline or direct work to skip the lookup.
+
+On supported Macs, select **Review proposal** with the matching code in the Tukido menu bar. The code selects the original proposal, with no confirmation or payment implied. Choose the file and confirm in Desktop. Codes cover the latest 32 offers in the linked session. Review expires after 30 minutes. After a restart or account change, check Work for an existing job.
+
+If Claude Code cannot list the tools, in Claude Desktop choose **Plugins → Your plugins → Implexa → Update**. Open a new local Code session and check `/mcp`. A synced copy can be older than the one in your CLI.
+
 ## What it does
 
 Tukido is **app-first**: you build, run, approve, and schedule your agents in the [Tukido app](https://app.implexa.ai), and Claude runs them in the background.
