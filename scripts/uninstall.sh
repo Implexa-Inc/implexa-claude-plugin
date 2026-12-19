@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Implexa uninstall script — reverses everything install-user-hooks.sh did.
+# Tukido uninstall script — reverses everything install-user-hooks.sh did.
 # ──────────────────────────────────────────────────────────────────────────
 # Run with:
 #   curl -fsSL https://core.implexa.ai/uninstall.sh | bash
@@ -12,9 +12,9 @@
 #      (~/.claude/implexa-hook.sh, ~/.claude/implexa-recommend.sh)
 #   2. Removes the launchctl env vars (the macOS-wide source that survives
 #      shell `unset` and re-leaks into new Terminal tabs)
-#   3. Strips Implexa hooks from ~/.claude/settings.json (preserves other hooks)
-#   4. Strips Implexa MCP server from claude_desktop_config.json
-#   5. Removes the Implexa plugin from Claude Code:
+#   3. Strips Tukido hooks from ~/.claude/settings.json (preserves other hooks)
+#   4. Strips Tukido MCP server from claude_desktop_config.json
+#   5. Removes the Tukido plugin from Claude Code:
 #        - ~/.claude/plugins/marketplaces/implexa/
 #        - ~/.claude/plugins/cache/implexa/
 #        - entry in known_marketplaces.json
@@ -56,7 +56,7 @@ err()  { printf "%s✗%s %s\n" "$C_RED"    "$C_RESET" "$*" >&2; }
 info() { printf "%s→%s %s\n" "$C_BLUE"   "$C_RESET" "$*"; }
 
 echo ""
-echo "${C_BOLD}🧹 Implexa uninstall${C_RESET}"
+echo "${C_BOLD}🧹 Tukido uninstall${C_RESET}"
 echo ""
 
 # ─── 1. Remove config files ────────────────────────────────────────────
@@ -93,8 +93,8 @@ if [[ "$OSTYPE" == "darwin"* ]] && command -v launchctl >/dev/null 2>&1; then
   ok "Cleared IMPLEXA_* from launchctl env"
 fi
 
-# ─── 3. Strip Implexa hooks from ~/.claude/settings.json ──────────────
-# Removes any hook entries whose command references the legacy Implexa
+# ─── 3. Strip Tukido hooks from ~/.claude/settings.json ──────────────
+# Removes any hook entries whose command references the legacy Tukido
 # launchers (implexa-hook.sh / implexa-recommend.sh), then tidies up empty
 # matcher groups + empty hook arrays. Preserves all other hooks (Revenoid,
 # custom user hooks, etc.).
@@ -112,7 +112,7 @@ if [ -f "$SETTINGS" ] && command -v jq >/dev/null 2>&1; then
     else . end
   ' "$SETTINGS" > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
     mv "$TMP" "$SETTINGS"
-    ok "Removed Implexa hooks from $SETTINGS"
+    ok "Removed Tukido hooks from $SETTINGS"
   else
     rm -f "$TMP"
     warn "Could not patch $SETTINGS automatically — open it and remove any 'implexa-hook.sh' / 'implexa-recommend.sh' hook entries manually."
@@ -122,12 +122,12 @@ elif [ -f "$SETTINGS" ]; then
   echo "   To remove manually: open $SETTINGS and delete any hook entries referencing 'implexa-hook.sh' or 'implexa-recommend.sh'."
 fi
 
-# ─── 4. Strip Implexa MCP server from claude_desktop_config.json ──────
+# ─── 4. Strip Tukido MCP server from claude_desktop_config.json ──────
 if [ -f "$DESKTOP_CFG" ] && command -v jq >/dev/null 2>&1; then
   TMP="$DESKTOP_CFG.tmp.$$"
   if jq 'if .mcpServers then .mcpServers |= del(.implexa) else . end' "$DESKTOP_CFG" > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
     mv "$TMP" "$DESKTOP_CFG"
-    ok "Removed Implexa MCP server from $DESKTOP_CFG"
+    ok "Removed Tukido MCP server from $DESKTOP_CFG"
   else
     rm -f "$TMP"
     warn "Could not patch $DESKTOP_CFG automatically — remove the 'implexa' entry under mcpServers manually."
@@ -150,7 +150,7 @@ if [ -f "$KNOWN_MARKETPLACES" ] && command -v jq >/dev/null 2>&1; then
   TMP="$KNOWN_MARKETPLACES.tmp.$$"
   if jq 'del(.implexa)' "$KNOWN_MARKETPLACES" > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
     mv "$TMP" "$KNOWN_MARKETPLACES"
-    ok "Stripped implexa from known_marketplaces.json"
+    ok "Removed the Tukido marketplace from known_marketplaces.json"
   else
     rm -f "$TMP"
   fi
@@ -161,7 +161,7 @@ if [ -f "$INSTALLED_PLUGINS" ] && command -v jq >/dev/null 2>&1; then
   TMP="$INSTALLED_PLUGINS.tmp.$$"
   if jq 'if .plugins then .plugins |= del(."implexa@implexa") else . end' "$INSTALLED_PLUGINS" > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
     mv "$TMP" "$INSTALLED_PLUGINS"
-    ok "Stripped implexa@implexa from installed_plugins.json"
+    ok "Removed the Tukido plugin from installed_plugins.json"
   else
     rm -f "$TMP"
   fi
@@ -173,11 +173,11 @@ fi
 # .zshenv / etc. — saves the "why is my fresh signup still picking up the
 # old account?" frustration. We check the common interactive + non-interactive
 # zsh/bash startup files.
-LEAK_FILES=""
+LEAK_FILES=()
 for f in "$HOME/.zshrc" "$HOME/.zshenv" "$HOME/.zprofile" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile"; do
   [ -f "$f" ] || continue
   if grep -qE "IMPLEXA_API_KEY|IMPLEXA_INSTALL_TOKEN" "$f" 2>/dev/null; then
-    LEAK_FILES="$LEAK_FILES $f"
+    LEAK_FILES+=("${f##*/}")
   fi
 done
 
@@ -185,36 +185,23 @@ echo ""
 echo "${C_BOLD}${C_GREEN}🧹 Uninstall complete.${C_RESET}"
 echo ""
 
-# Show the env-leak warning ABOVE the "what's NOT removed" notes so it's the
-# first thing the user sees — this is the highest-friction issue for anyone
-# wanting to test a fresh install.
-if [ -n "$LEAK_FILES" ]; then
-  echo "${C_BOLD}${C_YELLOW}⚠ Action required for a fully fresh state:${C_RESET}"
-  echo "${C_YELLOW}    Your shell startup file(s) still export IMPLEXA_API_KEY:${C_RESET}"
-  for f in $LEAK_FILES; do
-    line=$(grep -n "IMPLEXA_API_KEY\|IMPLEXA_INSTALL_TOKEN" "$f" 2>/dev/null | head -3)
-    echo "${C_YELLOW}      $f:${C_RESET}"
-    echo "$line" | sed 's/^/        /'
-  done
-  echo ""
-  echo "${C_YELLOW}    These lines re-set the env var every time you open a new Terminal.${C_RESET}"
-  echo "${C_YELLOW}    Remove them manually, then close + reopen Terminal. Quick option:${C_RESET}"
-  echo ""
-  for f in $LEAK_FILES; do
-    echo "      sed -i.bak '/IMPLEXA_API_KEY\\|IMPLEXA_INSTALL_TOKEN/d' $f"
-  done
-  echo ""
-  echo "${C_YELLOW}    (Creates a .bak in case you want to restore.)${C_RESET}"
+# Use filenames only. A matching line may contain a credential.
+if [ "${#LEAK_FILES[@]}" -gt 0 ]; then
+  echo "${C_BOLD}${C_YELLOW}Check your shell startup files${C_RESET}"
+  echo "  These files in your home folder mention Tukido credentials."
+  printf '    %s\n' "${LEAK_FILES[@]}"
+  echo "  To finish cleanup, review them and remove any old IMPLEXA_API_KEY"
+  echo "  or IMPLEXA_INSTALL_TOKEN exports. Tukido left these files unchanged."
   echo ""
 fi
 
 echo "${C_BOLD}What's NOT removed:${C_RESET}"
-echo "  • Your API keys in the Implexa cloud are still active."
+echo "  • Your API keys in the Tukido cloud are still active."
 echo "    To revoke them: https://app.implexa.ai/settings/api-keys"
-echo "  • Your Implexa account + skill library are untouched."
+echo "  • Your Tukido account + skill library are untouched."
 echo "  • Your settings.json backup files (~/.claude/settings.json.implexa-backup-*)"
 echo "    Restore one with: cp <backup> ~/.claude/settings.json"
 echo ""
 echo "${C_BOLD}To reinstall:${C_RESET}"
-echo "  curl -fsSL https://core.implexa.ai/install.sh | bash"
+echo "  Open Tukido Desktop → Settings → Connections → AI engines and choose Manage on this Mac."
 echo ""

@@ -1,10 +1,10 @@
 ---
-description: 'Internal callback agent invoked by Claude Code''s scheduled-tasks runtime when a recurring Implexa schedule fires. Use ONLY when Claude is dispatched via a scheduled task with a prompt like "/implexa:run-scheduled <uuid>" - humans should not invoke this directly. THE Implexa scheduler execution path - resolves the manifest, executes the underlying agent, persists output + delivers to Slack/dashboard. Pairs with scheduling registration in the Implexa app and forms the callback half of the scheduler primitive.'
+description: 'Internal callback agent invoked by Claude Code''s scheduled-tasks runtime when a recurring Tukido schedule fires. Use ONLY when Claude is dispatched via a scheduled task with a prompt like "/implexa:run-scheduled <uuid>" - humans should not invoke this directly. THE Tukido scheduler execution path - resolves the manifest, executes the underlying agent, persists output + delivers to Slack/dashboard. Pairs with scheduling registration in the Tukido app and forms the callback half of the scheduler primitive.'
 ---
 
 # Run a scheduled agent (internal callback)
 
-Invoked by Claude Code's `scheduled-tasks` runtime when a recurring Implexa schedule fires. The user does NOT invoke this directly. It exists so the registered cron prompt is a single-token slash command (reliable for Claude) instead of a multi-step natural-language instruction.
+Invoked by Claude Code's `scheduled-tasks` runtime when a recurring Tukido schedule fires. The user does NOT invoke this directly. It exists so the registered cron prompt is a single-token slash command (reliable for Claude) instead of a multi-step natural-language instruction.
 
 Argument: `<scheduled_skill_id>` (a UUID, passed positionally). An optional second token `--on-demand` marks an EXPLICIT on-demand fire (the user triggered "run now" from the dashboard / phone / Telegram via a one-time task), as opposed to the recurring cron firing on its own. It changes one thing in Step 1 (paused agents run).
 
@@ -91,12 +91,12 @@ This gate is what makes "check every day, but only process it when X" correct: w
 
 ## Step 1.5 - The permission manifest (silence must never read as success)
 
-A workflow payload now carries **`permission_manifest`** - the tools + fetch domains this agent was pre-approved for when it was scheduled in the Implexa app. You do not need to act on it to run; the pre-grant already wrote the allowlist. It matters for ONE thing: how you handle a tool that is **denied**.
+A workflow payload now carries **`permission_manifest`** - the tools + fetch domains this agent was pre-approved for when it was scheduled in the Tukido app. You do not need to act on it to run; the pre-grant already wrote the allowlist. It matters for ONE thing: how you handle a tool that is **denied**.
 
 This run executes under the scheduled-run permission scope, which uses `defaultMode: "dontAsk"`. That means a tool NOT in the pre-approved allowlist is **denied and you keep going** (it does not prompt and does not hang, the old silent-stall trap). When that happens:
 
 - **Do NOT silently skip it and report success.** A denied tool that was load-bearing for the deliverable is a FAILURE, not a clean run.
-- Note which tool was blocked. If the deliverable cannot be produced without it, set the run `status: "failed"` in Step 3 and make `outputMarkdown` a short, specific line: `Blocked on a permission not pre-approved: <tool/domain>. Re-grant it by re-scheduling this agent in the Implexa app (it will pre-approve the updated manifest).`
+- Note which tool was blocked. If the deliverable cannot be produced without it, set the run `status: "failed"` in Step 3 and make `outputMarkdown` a short, specific line: `Blocked on a permission not pre-approved: <tool/domain>. Re-grant it by re-scheduling this agent in the Tukido app (it will pre-approve the updated manifest).`
 - If the blocked tool was non-essential (an optional enrichment) and the core deliverable still came out, record `status: "partial"` and note the skipped tool in the output, never a bare "completed".
 
 The dashboard reads run state, so a `failed`/`partial` run with this reason surfaces as a visible, one-tap-fixable problem instead of an agent that appears to have never run.
@@ -242,7 +242,7 @@ If Step 2 drives the browser (any `mcp__claude-in-chrome__` / `mcp__Claude_in_Ch
 
 1. Call **`list_connected_browsers`** to enumerate the connected Chrome sessions.
 2. Pick ONE, in this order:
-   - the **dedicated Implexa workspace profile** ("Implexa Claude Chrome Connect") if present — it's where the agent's signed-in accounts live;
+   - the **dedicated Tukido workspace profile** ("Implexa Claude Chrome Connect") if present — it's where the agent's signed-in accounts live;
    - else the session that already has the **target site** (the domain this step needs) open;
    - else the **first** connected session.
 3. Call **`select_browser`** (or `switch_browser`) to lock onto it, THEN do the browse work.
@@ -264,7 +264,7 @@ This step applies whenever Step 2 needed a signed-in account and could not reach
 
 3. **Record the unreachable account** so both the dashboard Connections section AND the run-state surface show it. Collect each one and pass it to `record_scheduled_run` in Step 3 as `unreachableAccounts` (see the shape there). The backend fans this out: it stamps the `skill_runs` row (run-state) and upserts the account as `unreachable` in the Connections registry (so Connections shows the red marker without waiting for the desktop to re-verify).
 
-4. **Make the output specific.** `outputMarkdown` should name the account and the fix, e.g.: `Could not reach <account> in any paired Chrome profile, so this run is incomplete. Sign it into your dedicated Implexa profile (app.implexa.ai/connections), then it will run clean next fire.`
+4. **Make the output specific.** `outputMarkdown` should name the account and the fix, e.g.: `Could not reach <account> in any paired Chrome profile, so this run is incomplete. Sign it into your dedicated Tukido profile (app.implexa.ai/connections), then it will run clean next fire.`
 
 ## Step 3 - Persist + deliver
 
@@ -328,7 +328,7 @@ Returns `{ ok: true, runId, status, ranAt, delivery, nextAction }`. The `deliver
 
 **Skip this step unless `schedule.trigger` is `"once"`.** A one-time routine should fire exactly once and then be done.
 
-Claude Code's scheduled-task runtime auto-disables the `fireAt` task on its side after it fires, so it will not fire again. This step keeps the Implexa manifest in sync so the dashboard stops showing the routine as active/pending:
+Claude Code's scheduled-task runtime auto-disables the `fireAt` task on its side after it fires, so it will not fire again. This step keeps the Tukido manifest in sync so the dashboard stops showing the routine as active/pending:
 
 - After `record_scheduled_run` returns, call **`pause_scheduled_skill({ scheduledSkillId: "<uuid from step 1>" }`)**. This flips the manifest to paused so it reads as "ran, done" rather than "still scheduled". Idempotent; a failure here is non-fatal (the run is already recorded) - note it and continue.
 

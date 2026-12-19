@@ -1,9 +1,9 @@
 ---
-description: 'Show how Implexa works (app-first) + your current credit balance + plan tier. Manual-only (user must explicitly type /implexa:help). Absorbs the old /implexa:credits utility; the balance is shown inline at the top of this page.'
+description: 'Show how to find expert agents in Tukido, your current balance and plan. Only when the user explicitly types /implexa:help.'
 disable-model-invocation: true
 ---
 
-# Implexa: how it works
+# Tukido help
 
 When the user invokes `/implexa:help`, return the page below as a markdown reply, with one substitution: the credit balance block at the top is populated from a live `get_credits` call. Don't paraphrase the rest, don't expand, don't add your own commentary. Just print this page.
 
@@ -25,7 +25,7 @@ Call **`get_credits`**. The response shape:
 }
 ```
 
-If the call errors (key missing / revoked / network), still render the page but replace the balance block with: `> ⚠️ Couldn't reach Implexa. Re-run the installer at https://implexa.ai/install if this persists.`
+If the call errors (key missing / revoked / network), still render the page but replace the balance block with: `> Account balance unavailable. Open Tukido Desktop and check your connection.`
 
 ## Step 2 - Render the page
 
@@ -44,51 +44,28 @@ If `is_admin_bridge: true` OR `is_enterprise: true`, replace the credits line wi
 Then below the balance, render this page verbatim:
 
 ```
-### 🎛️ Implexa is app-first
+### Expert recommendations
 
-You build, run, approve, and schedule your agents in the **Implexa app** — Claude runs them in the background.
+Connect Claude Code in Tukido Desktop during setup. To check the connection later, open **Settings → Connections → AI engines**, choose **Manage on this Mac** and look for **Expert recommendations**.
 
-| where | what you do there |
-|---|---|
-| **app.implexa.ai** | Build an agent from a plain-language description, browse your library + the community catalog, run an agent on demand, put it on a schedule, and approve runs that paused for your sign-off |
-| **Here, in Claude** | Just ask in natural language. The Implexa MCP tools are exposed to the model, so most asks route without a slash command |
-| **In the background** | Scheduled and on-demand agents fire on their own and deliver to your dashboard, email, or Slack — no session needed |
+Try asking “Turn my spreadsheet into a board report with a chart. Show me my options first.” Claude can send a short, non-identifying summary and format hints to Tukido to look for a match. Ask for direct or offline work to skip this check.
 
-### 🗣️ Or just ask in natural language
+If Claude offers a code, click the Tukido icon in the Mac menu bar and choose **Review proposal** with that code. You choose the file and confirm any run in Tukido Desktop.
 
-There's no command to memorize. Describe what you want and Implexa's MCP tools handle it. Examples:
+### Manage your agents
 
-- `Build me an agent that drafts a weekly market report`  →  composes a new agent via `generate_workflow`
-- `Find me an agent for cold outreach`  →  searches your library + the community catalog
-- `Run my morning brief`  →  runs it via `run_agent_now` / `orchestrate_skills`
-- `Schedule the prospecting agent every weekday at 9am`  →  registers it via `schedule_skill`
-- `Which of my agents drove the most revenue?`  →  reads attribution via `attribute_skill_outcome`
+- [Build an agent](https://app.implexa.ai/create) from a description or playbook.
+- Open [Your agents](https://app.implexa.ai/workflows?tab=manage) to start a run or manage schedules.
+- Browse the [Expert Agents Marketplace](https://app.implexa.ai/workflows?tab=rent).
+- Open [Work](https://app.implexa.ai/work) to answer questions and review results.
 
-### ⚙️ The agent lifecycle
-
-1. **Build it** — describe a recurring job and Implexa builds a ready-to-run agent from verified components, or finds the best-fit one in the catalog.
-2. **Run it** — on demand, or put it on a **schedule** so it runs itself and delivers to your inbox.
-3. **Approve it** — when an agent pauses before a consequential step (publishing, sending, spending), it holds for your one-tap approval in the app.
-4. **It improves** — every run hardens the agent for the next one. Focused single-task agents also run in Claude Code, Cursor, Codex, Gemini CLI, and 30+ agents.
-
-### 📦 What's free vs. what costs credits
-
-**Free forever**: browsing your library, running agents you own, `get_credits`, `/implexa:help`.
-
-**Costs credits**: building/saving an agent, external-data lookups (Fiber / Coresignal / Apollo), Haiku draft passes.
-
-### 🔗 Useful links
-
-- App (build, run, approve, schedule): https://app.implexa.ai
-- Settings + API keys: https://app.implexa.ai/settings/api-keys
-- Billing: https://admin.implexa.ai/p2p/billing
-- Install / reinstall: https://implexa.ai/install
+[Download Tukido](https://implexa.ai/install) · [Connected installs](https://app.implexa.ai/settings/api-keys) · [Billing](https://admin.implexa.ai/p2p/billing)
 ```
 
 ## Step 3 - Notes for the model
 
 - This page replaces both the old `/implexa:help` (the command catalogue) and the old `/implexa:credits` (credit balance display). Both are folded in.
-- Implexa is now **app-first**: the slash-command surface was retired in favor of the Implexa app + natural-language asks. `/implexa:help` is the only command a user types directly; everything else lives in the app or routes through the MCP tools by just asking.
+- Keep the original command namespace `/implexa:help`. Refer to the app as Tukido.
 - Keep the balance display under 4 lines. Users want a number, not a tutorial.
 - For `low_balance: true`, lead with the warning so users adjust before kicking off a credit-heavy agent run.
 - For admin-bridged enterprise accounts, don't echo the placeholder 999999 credit count. Just say "enterprise" and point at the org analytics URL.

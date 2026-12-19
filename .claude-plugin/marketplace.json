@@ -1,13 +1,15 @@
 {
   "name": "implexa",
   "owner": {
-    "name": "Implexa",
+    "name": "Tukido",
     "url": "https://implexa.ai"
   },
-  "description": "Local development marketplace for the Tukido Claude Code plugin",
+  "description": "Tukido for Claude Code",
   "plugins": [
     {
       "name": "implexa",
+      "displayName": "Tukido",
+      "description": "Find expert agents and run Tukido agents with Claude Code.",
       "source": "./"
     }
   ]

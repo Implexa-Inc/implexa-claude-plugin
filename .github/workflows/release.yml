@@ -98,7 +98,7 @@ jobs:
             echo ""
             echo ""
             echo "---"
-            echo "Install: \`claude plugin install implexa@implexa\` after \`claude plugin marketplace add Implexa-Inc/implexa-claude-plugin\`."
+            echo "[Download Tukido Desktop](https://implexa.ai/install) and connect Claude Code during setup or in Settings → Connections → AI engines → Manage on this Mac."
             echo ""
             echo "Full diff: ${{ github.server_url }}/${{ github.repository }}/compare/${PREV:-${{ github.sha }}}...${{ steps.version.outputs.tag }}"
           } > release_notes.md
