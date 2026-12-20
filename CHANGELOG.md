@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.11
+
+- On supported Macs, ask Tukido to check up to five MP4, MOV or CSV files when looking for an expert. Review the measurements and choose **Share once** before continuing in chat. Ordinary searches require no file access.
+
 ## 0.36.10
 
 - Show Tukido in Claude Code and guide Mac users through **Expert recommendations** in Desktop setup and Settings.
