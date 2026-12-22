@@ -39,6 +39,8 @@ const discovery = fs.readFileSync(path.join(root, 'skills/suggest/SKILL.md'), 'u
 assert.match(discovery.split('\n')[2], /SEO.*campaign.*find_expert_agents FIRST/);
 assert.match(discovery, /omit .publicSources. and .localInputCheck./);
 assert.match(discovery, /Only when .alternative.action. is .consider_private_agent./);
+assert.doesNotMatch(discovery, /offer direct help|private planning before advice/i);
+assert.match(discovery, /Without an alternative, give one brief text tip and stop/);
 assert.match(discovery, /Never describe an unchecked catalog as empty/);
 
 // The display name changes independently of the namespace used by schedules.
