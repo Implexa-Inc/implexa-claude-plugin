@@ -49,7 +49,7 @@ When all outputs match and zero additional spend is verified, use the review ins
 
 For `clarification_required`, ask which output is wanted. For an initial `no_match`, explain the gap. Without an alternative, give one brief text tip and stop. Only when `alternative.action` is `consider_private_agent`, show **Build an agent** with the returned `alternative.url` only if it is exactly `https://app.implexa.ai/create`. Ask whether to search indexed methods and GitHub for a short generic topic, then wait. Do not add a draft, offer to do the work here or ask for inputs.
 
-Use `publicSources` only after explicit consent to that search. If a recommendation is returned, show **Make it**, **Skip it** and invite changes. On Make it, direct the user to the latest matching `desktopPlan.location` if present. Never reuse a prior plan after a failed change.
+Use `publicSources` only after explicit consent to that search. Preserve a sources-only request in the anonymous goal. If the user wants a preview only or the result says `review_sources`, show only availability and returned source links, then stop. Only for a ready recommendation with a planning alternative, show **Make it**, **Skip it** and invite changes. On Make it, direct the user to the latest matching `desktopPlan.location` if present. Never reuse a prior plan after a failed change.
 
 A missing, blocked or unavailable lookup has no verdict. Never describe an unchecked catalog as empty. For a failed check, say the lookup is unavailable and ask only whether to try the lookup again. Never substitute a legacy skill search, install anything, grant access, spend, build, start or retry a job.
 

@@ -39,6 +39,7 @@ const discovery = fs.readFileSync(path.join(root, 'skills/suggest/SKILL.md'), 'u
 assert.match(discovery.split('\n')[2], /SEO.*campaign.*find_expert_agents FIRST/);
 assert.match(discovery, /omit .publicSources. and .localInputCheck./);
 assert.match(discovery, /Only when .alternative.action. is .consider_private_agent./);
+assert.match(discovery, /Preserve a sources-only request in the anonymous goal.*preview only or the result says .review_sources., show only availability and returned source links, then stop.*Only for a ready recommendation with a planning alternative, show .+Make it/);
 assert.doesNotMatch(discovery, /offer direct help|private planning before advice/i);
 assert.match(discovery, /Without an alternative, give one brief text tip and stop/);
 assert.match(discovery, /Never describe an unchecked catalog as empty/);
