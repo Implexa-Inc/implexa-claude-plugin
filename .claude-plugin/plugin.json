@@ -1,8 +1,8 @@
 {
   "name": "implexa",
   "displayName": "Tukido",
-  "version": "0.36.11",
-  "description": "Connect Claude Code to Tukido to find expert agents for videos, animations, decks and reports. Review proposals in Tukido Desktop and follow your runs in Work.",
+  "version": "0.36.12",
+  "description": "Check for expert agents before starting a new job, including audits, campaigns, data analysis, reports and media. Review options in Tukido Desktop.",
   "author": {
     "name": "Tukido",
     "url": "https://implexa.ai"

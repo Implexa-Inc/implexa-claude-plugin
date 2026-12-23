@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.12
+
+- Check for an expert before promising work or asking for a file, including for audits, campaigns and data tasks. Show the private planning option only when offered. Keep advice and direct or private requests out of discovery.
+
 ## 0.36.11
 
 - On supported Macs, ask Tukido to check up to five MP4, MOV or CSV files when looking for an expert. Review the measurements and choose **Share once** before continuing in chat. Ordinary searches require no file access.

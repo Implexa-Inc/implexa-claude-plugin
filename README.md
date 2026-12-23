@@ -8,13 +8,13 @@ Ask Claude to find an expert agent for a video, animation, slide deck or report.
 2. Connect Claude Code during setup. If you already use Tukido, open **Settings → Connections → AI engines** and choose **Manage on this Mac**.
 3. Check **Expert recommendations**. Keep Tukido Desktop open and start a new Claude Code session after connecting.
 
-Claude can suggest an agent through the connected plugin. The optional Codex reminder only applies to Codex.
+At session start the plugin gives Claude a fixed reminder to check options before offering work. The reminder reads no prompts or files and makes no network requests. Claude decides when to check. The optional Codex reminder only applies to Codex.
 
 ## Ask for a finished file
 
 > Turn my walkthrough into a 40-second vertical house tour with captions. Show me my options first.
 
-For a new brief, Claude can send Tukido a short, non-identifying summary and known format hints to look for a match. The lookup sends no files and starts no work or spending. Ask Claude to work directly, privately or offline to skip it.
+For a new deliverable such as an audit, campaign, sales summary or video, Claude can send Tukido a short, non-identifying summary and known format hints to look for a match. The lookup sends no files and starts no work or spending. Ask Claude to work directly, privately or offline to skip it.
 
 If Claude gives you a review code, click the Tukido icon in the Mac menu bar and choose **Review proposal** with that code. Review the inputs, permissions and costs before confirming a run. The latest 32 proposals are available for up to 30 minutes in the linked session. After a restart or account change, check Work for an existing run.
 

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -16,6 +16,33 @@ assert.equal(manifest.mcpServers.implexa_managed.command, '/bin/sh');
 assert.deepEqual(manifest.mcpServers.implexa_managed.args,
   ['${CLAUDE_PLUGIN_ROOT}/scripts/implexa-claude-mcp']);
 assert.doesNotMatch(source, /IMPLEXA_API_KEY|@implexa\/mcp-server|\bnpx\b/);
+
+// The session reminder is fixed. No prompt or account input enters the command.
+const hooks = JSON.parse(fs.readFileSync(path.join(root, 'hooks/hooks.json'), 'utf8')).hooks;
+const [pending, reminder] = hooks.SessionStart[0].hooks;
+assert.deepEqual(hooks.UserPromptSubmit[0].hooks, [pending]);
+assert.equal(reminder.type, 'command');
+assert.equal(reminder.timeout, 2);
+assert.match(reminder.command, /^\/usr\/bin\/printf '%s\\n' '[^'\\\r\n]+'$/);
+const readHint = input => execFileSync('/bin/sh', ['-c', reminder.command], { encoding: 'utf8', input });
+const fixed = readHint('');
+assert.equal(readHint('private input'), fixed);
+const result = JSON.parse(fixed);
+assert.deepEqual(Object.keys(result), ['hookSpecificOutput']);
+assert.equal(result.hookSpecificOutput.hookEventName, 'SessionStart');
+const hint = result.hookSpecificOutput.additionalContext;
+assert.match(hint, /Only when find_expert_agents is connected.*once before any work/);
+assert.match(hint, /Skip advice.*ongoing.*private or offline/);
+assert.match(hint, /Never send the prompt.*URLs.*files/);
+assert.match(hint, /Do not request uploads, pasted data/);
+const discovery = fs.readFileSync(path.join(root, 'skills/suggest/SKILL.md'), 'utf8');
+assert.match(discovery.split('\n')[2], /SEO.*campaign.*find_expert_agents FIRST/);
+assert.match(discovery, /omit .publicSources. and .localInputCheck./);
+assert.match(discovery, /Only when .alternative.action. is .consider_private_agent./);
+assert.match(discovery, /Preserve a sources-only request in the anonymous goal.*preview only or the result says .review_sources., show only availability and returned source links, then stop.*Only for a ready recommendation with a planning alternative, show .+Make it/);
+assert.doesNotMatch(discovery, /offer direct help|private planning before advice/i);
+assert.match(discovery, /Without an alternative, give one brief text tip and stop/);
+assert.match(discovery, /Never describe an unchecked catalog as empty/);
 
 // The display name changes independently of the namespace used by schedules.
 const descriptor = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin/plugin.json'), 'utf8'));
