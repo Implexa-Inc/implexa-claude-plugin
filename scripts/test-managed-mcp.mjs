@@ -21,6 +21,28 @@ assert.doesNotMatch(source, /IMPLEXA_API_KEY|@implexa\/mcp-server|\bnpx\b/);
 const hooks = JSON.parse(fs.readFileSync(path.join(root, 'hooks/hooks.json'), 'utf8')).hooks;
 const [pending, reminder] = hooks.SessionStart[0].hooks;
 assert.deepEqual(hooks.UserPromptSubmit[0].hooks, [pending]);
+// Claude Desktop installs in Application Support. Archives may lose execute bits.
+const hookTest = fs.mkdtempSync(path.join(os.tmpdir(), 'Tukido hook '));
+try {
+  for (const [event, groups] of Object.entries(hooks)) {
+    const file = ['SessionStart', 'UserPromptSubmit'].includes(event)
+      ? 'pending-runs-on-start.sh' : 'permission-stall.sh';
+    const dir = path.join(hookTest, "Application Support", "Claude", "Tukido's plugin");
+    fs.mkdirSync(path.join(dir, 'hooks'), { recursive: true });
+    const script = path.join(dir, 'hooks', file);
+    fs.copyFileSync(path.join(root, 'hooks', file), script);
+    fs.chmodSync(script, 0o600);
+    const command = groups[0].hooks[0].command;
+    assert.equal(command, '/bin/bash "${CLAUDE_PLUGIN_ROOT}/hooks/' + file + '"');
+    const stdout = execFileSync('/bin/sh', ['-c', command], {
+      env: { HOME: hookTest, PATH: '/usr/bin:/bin', CLAUDE_PLUGIN_ROOT: dir },
+      input: JSON.stringify({ hook_event_name: event }), encoding: 'utf8',
+    });
+    assert.equal(stdout, '');
+  }
+} finally {
+  fs.rmSync(hookTest, { recursive: true, force: true });
+}
 assert.equal(reminder.type, 'command');
 assert.equal(reminder.timeout, 2);
 assert.match(reminder.command, /^\/usr\/bin\/printf '%s\\n' '[^'\\\r\n]+'$/);

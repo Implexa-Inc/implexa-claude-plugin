@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pending-runs-on-start.sh"
+            "command": "/bin/bash \"${CLAUDE_PLUGIN_ROOT}/hooks/pending-runs-on-start.sh\""
           },
           {
             "type": "command",
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pending-runs-on-start.sh"
+            "command": "/bin/bash \"${CLAUDE_PLUGIN_ROOT}/hooks/pending-runs-on-start.sh\""
           }
         ]
       }
@@ -33,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/permission-stall.sh"
+            "command": "/bin/bash \"${CLAUDE_PLUGIN_ROOT}/hooks/permission-stall.sh\""
           }
         ]
       }
@@ -44,7 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/permission-stall.sh"
+            "command": "/bin/bash \"${CLAUDE_PLUGIN_ROOT}/hooks/permission-stall.sh\""
           }
         ]
       }
