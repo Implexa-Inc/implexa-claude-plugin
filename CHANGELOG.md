@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.14
+
+- Run Tukido hooks from Claude Desktop install paths containing spaces and read-only scripts without requiring executable permissions. Keep the existing plugin ID and schedules.
+
 ## 0.36.13
 
 - Stop after the agent choice or retry question. Keep requests for inputs and new drafts out of the lookup reply.

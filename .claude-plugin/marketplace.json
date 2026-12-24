@@ -9,7 +9,7 @@
     {
       "name": "implexa",
       "displayName": "Tukido",
-      "description": "Find expert agents and run Tukido agents with Claude Code.",
+      "description": "Tukido helps you find and run expert agents in Claude.",
       "source": "./"
     }
   ]
