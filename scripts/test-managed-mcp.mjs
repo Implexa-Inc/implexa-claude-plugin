@@ -34,6 +34,7 @@ const hint = result.hookSpecificOutput.additionalContext;
 assert.match(hint, /Only when find_expert_agents is connected.*once before any work/);
 assert.match(hint, /Skip advice.*ongoing.*private or offline/);
 assert.match(hint, /Never send the prompt.*URLs.*files/);
+assert.match(hint, /no draft or offer.*ask only whether to retry the search/);
 assert.match(hint, /Do not request uploads, pasted data/);
 const discovery = fs.readFileSync(path.join(root, 'skills/suggest/SKILL.md'), 'utf8');
 assert.match(discovery.split('\n')[2], /SEO.*campaign.*find_expert_agents FIRST/);
@@ -43,6 +44,9 @@ assert.match(discovery, /Preserve a sources-only request in the anonymous goal.*
 assert.doesNotMatch(discovery, /offer direct help|private planning before advice/i);
 assert.match(discovery, /Without an alternative, give one brief text tip and stop/);
 assert.match(discovery, /Never describe an unchecked catalog as empty/);
+  assert.match(discovery, /use that reply alone/);
+  assert.match(discovery, /ask only whether to retry the search/);
+  assert.doesNotMatch(discovery, /offer direct help|offer relevant guidance|private planning before advice/i);
 
 // The display name changes independently of the namespace used by schedules.
 const descriptor = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin/plugin.json'), 'utf8'));
