@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.16
+
+- Offer separate in-chat approval for private preferences, voluntary contributions to a trainer and withdrawal.
+
 ## 0.36.15
 
 - During an attended conversation, distinguish new jobs, repeated processes, missing capabilities and reusable feedback after edits. Suggestions require review.
