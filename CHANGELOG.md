@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.15
+
+- During an attended conversation, distinguish new jobs, repeated processes, missing capabilities and reusable feedback after edits. Suggestions require review.
+
 ## 0.36.14
 
 - Run Tukido hooks from Claude Desktop install paths containing spaces and read-only scripts without requiring executable permissions. Keep the existing plugin ID and schedules.
