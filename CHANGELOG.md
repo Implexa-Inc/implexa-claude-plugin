@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.18
+
+- Keep private saves pending until Tukido confirms them. Check session support before coaching or changing an agent.
+
 ## 0.36.17
 
 - Connect a requested improvement to a trial, a reviewed agent edit or a private preference with a check on the delivered result.
