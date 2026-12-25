@@ -31,3 +31,9 @@ For coaching, show one short rule in the user's words. Offer **Save privately**,
 - Report only the returned state. A contribution goes to the trainer for review and testing. Keep the Work link and contribution receipt together for the contributor. For withdrawal use the same tool with `action` set to `withdraw`, `handle` and `receipt` instead of lesson. Verify use on a future result separately.
 
 For an actual requested video revision in Work, follow the existing `draft_video_revision` review flow when available. Do not request a new render just to remember an external edit. A private setup note, a verified learning and a shared contribution are different. Never claim a save, admission, publication or application without its own receipt.
+
+## Verify the active chat and the result
+
+For a reusable correction to completed work, offer to remember it privately once. If requested, use get_job_status with followUp coach on the exact Work link. Compare the requested action and fields with review_agent_lesson in this session. If missing, keep the task pending, suggest reconnecting Tukido MCP or opening a new chat with that link, and stop. Never silently drop the deliveryCheck. Ask before re-encoding or spending when required. A stored plan, detected signal or file change alone cannot prove a perceived effect. Flag the weakest example for listening or review.
+
+Only mark a private save complete after ok=true, state=saved_privately and a receipt for this decision. A form, task list, local memory or proposed method is insufficient. Report an unconfirmed response as unconfirmed without resubmitting. An edit_queued receipt means the method is still pending.
