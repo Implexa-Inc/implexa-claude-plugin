@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.19
+
+- Keep chats connected across compatible Tukido Desktop updates. Interrupted actions are never resent.
+
 ## 0.36.18
 
 - Keep private saves pending until Tukido confirms them. Check session support before coaching or changing an agent.

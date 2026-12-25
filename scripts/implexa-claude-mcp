@@ -30,4 +30,17 @@ SOCKET="$(/bin/cat "$LOCATOR")" || refuse
 printf '%s' "$SOCKET" | /usr/bin/grep -Eq '^/private/tmp/implexa-codex-mcp-[A-Za-z0-9]{6}/broker-[a-f0-9]{48}\.sock$' || refuse
 [ -S "$SOCKET" ] || refuse
 
+[ -z "${IMPLEXA_MCP_REQUEST_ID:-}${IMPLEXA_MCP_ATTEMPT_ID:-}${IMPLEXA_MCP_FENCING_EPOCH:-}" ] || refuse
+# Desktop publishes this pointer beside its socket only when the signed chat
+# transport is available. Never execute a path just because the locator named it.
+if [ -e "$SOCKET.chat" ]; then
+  [ -f "$SOCKET.chat" ] && [ ! -L "$SOCKET.chat" ] || refuse
+  APP="$(/bin/cat "$SOCKET.chat")" || refuse
+  case "$APP" in /*.app) ;; *) refuse ;; esac
+  /usr/bin/codesign --verify --strict -R='anchor apple generic and identifier "ai.implexa.desktop" and certificate leaf[subject.OU] = "V69N777JJW"' "$APP" 2>/dev/null || refuse
+  exec /usr/bin/env -i HOME="$HOME" PATH=/usr/bin:/bin ELECTRON_RUN_AS_NODE=1 \
+    "$APP/Contents/Frameworks/Implexa Helper.app/Contents/MacOS/Implexa Helper" \
+    "$APP/Contents/Resources/app.asar/src/execution/desktop-mcp-shim.js" --attended
+fi
+# Compatibility with older Desktop releases.
 exec /usr/bin/nc -U "$SOCKET"
