@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.17
+
+- Connect a requested improvement to a trial, a reviewed agent edit or a private preference with a check on the delivered result.
+
 ## 0.36.16
 
 - Offer separate in-chat approval for private preferences, voluntary contributions to a trainer and withdrawal.
