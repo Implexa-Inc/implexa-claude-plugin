@@ -1,6 +1,6 @@
 ---
 name: edit-workflow
-description: "When editing an existing agent, after a local correction to its output, or when the user describes a repeated manual process, notice opportunities to coach, improve or build. Use even without a product name. Keep the decision local. Never interrupt a running job."
+description: "Use on a first correction to an agent result, including naming, spelling, formatting or style inside a batch of edits, even on a local copy. Also use for agent changes and recurring manual work. Use even without a product name. Keep the decision local. Never interrupt a running job."
 ---
 
 # Help the user carry useful decisions forward
@@ -10,10 +10,16 @@ For an attended conversation only. Use the user's own instructions in this chat.
 - New deliverable or request to use a saved agent: follow the normal `find_expert_agents` procedure once, with anonymous format hints. Honor its returned choice and stop. A missing match may offer a private build. A lookup failure is unavailable.
 - Recurring manual work: when the user demonstrates a repeatable method, name the input, steps and output. Offer to turn it into a private agent or leave it manual. No search just for mentioning repetition. After agreement, give a short editable brief and [Build an agent](https://app.implexa.ai/create). Never promise a build has started.
 - A new input type, extra stage, tool, integration, specialist or output format changes what an existing agent can do. Offer a specific change to that agent, a one-time workaround, or another direction. Keep the current version intact. Never silently revise, fork or reschedule.
-- A repeated correction or a clearly reusable quality decision changes how to do the work. This includes edits to a downloaded or local copy, even if the original is still in Work. Suggest a single concise private preference in the user's language. Offer “Only this result”, “Review for next time”, or free text. Separate unrelated one-offs and preserve disclosure, rights and safety requirements. Skip explicit one-offs and praise alone. An explicit request for future use needs no second intent question.
+- A first reusable correction or quality decision changes how to do the work. This includes edits to a downloaded or local copy, even if the original is still in Work. Suggest a single concise private preference in the user's language. Offer “Only this result”, “Review for next time”, or free text. Separate unrelated one-offs and preserve disclosure, rights and safety requirements. Skip explicit one-offs and praise alone. An explicit request for future use needs no second intent question.
 - If both a structural change and a preference appear, distinguish them in one short question. Do not search for another agent during revisions. No raw feedback leaves the chat during detection.
 
 After the user chooses review, use `get_job_status` with the exact linked Work URL as `handle` and `followUp` set to `improve` or `coach`. Send no correction text. Ask for the missing link once if the result is unclear. For structural edits, follow the verified owner editTarget below. Otherwise use only the returned review link. If there is no Work result, use the exact agent's Edit or Setup in Tukido, or ask which agent. Never guess a URL, switch accounts or reuse consent after a version change.
+
+## Catch preferences inside edits
+
+After handling edits, separate the current fix from a reusable rule. For example, “only mention the first name, not the full name” can be a preference even without “always”. Scope it to the right presenter. Do not generalize to everyone. Ask once in chat, “Use only the first name for this presenter in future work too, or just here?” A timestamp, acknowledgment, earlier save of a different rule or video revision is never approval. No extra question for a clear future request, one-off, decline or already saved rule. Do not delay the edit or interrupt active work.
+
+With explicit interest use the exact completed Work link and followUp coach. Review only the minimal private rule and a final-output check. Never put names in contributions. If a saved rule conflicts, review its replacement separately. If confirmation is unavailable, report the preference as pending and use the verified private Setup link. Never silently append a contradictory note. Verify on a different input without repeating the preference. Report storage and observed use separately.
 
 ## From brainstorm to verified improvement
 
