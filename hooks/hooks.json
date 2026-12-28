@@ -23,6 +23,11 @@
           {
             "type": "command",
             "command": "/bin/bash \"${CLAUDE_PLUGIN_ROOT}/hooks/pending-runs-on-start.sh\""
+          },
+          {
+            "type": "command",
+            "command": "/usr/bin/printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"UserPromptSubmit\",\"additionalContext\":\"Only in ordinary chat after a completed agent result: notice even a first reusable correction buried in edits, including preferred names, spelling or style. Handle the edit, then ask once whether to keep that rule privately for future runs or just this result. Skip one-offs, declines, already saved rules, unrelated work and workers. No lookup or save on detection. For clear future intent use get_job_status followUp coach on the exact Work link and review_agent_lesson. Only a saved_privately receipt confirms saving.\"}}'",
+            "timeout": 2
           }
         ]
       }

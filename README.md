@@ -40,3 +40,7 @@ If Claude cannot see the tools, check the connection under **Manage on this Mac*
 The [MIT license](./LICENSE) covers the plugin and its scripts. Tukido hosts the dashboard, catalog and service.
 
 [Tukido](https://implexa.ai) · [Agent format docs](https://implexa.ai/claude-skills) · [Support](mailto:hello@implexa.ai)
+
+### Feedback on a completed result
+
+Where enabled, the prompt-submit reminder prints the same short instruction each turn. It does not read or store your message. Your chat model can offer to remember an individual correction privately. A one-time edit changes no defaults. Look for a confirmed save before relying on the rule in a future run. Hook trust stays under your control.

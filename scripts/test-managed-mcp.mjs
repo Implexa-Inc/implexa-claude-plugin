@@ -20,7 +20,18 @@ assert.doesNotMatch(source, /IMPLEXA_API_KEY|@implexa\/mcp-server|\bnpx\b/);
 // The session reminder is fixed. No prompt or account input enters the command.
 const hooks = JSON.parse(fs.readFileSync(path.join(root, 'hooks/hooks.json'), 'utf8')).hooks;
 const [pending, reminder] = hooks.SessionStart[0].hooks;
-assert.deepEqual(hooks.UserPromptSubmit[0].hooks, [pending]);
+const turn = hooks.UserPromptSubmit[0].hooks[1];
+assert.deepEqual(hooks.UserPromptSubmit[0].hooks, [pending,turn]);
+assert.match(turn.command, /^\/usr\/bin\/printf '%s\\n' '[^'\\\r\n]+'$/);
+assert.equal(turn.timeout,2);
+const reminderFor = prompt => execFileSync('/bin/sh',['-c',turn.command],{encoding:'utf8',input:JSON.stringify({prompt})});
+const actualTurn = reminderFor('only mention Sanna as name not full name');
+assert.equal(actualTurn,reminderFor('unrelated private sentinel'));
+assert.doesNotMatch(actualTurn,/Sanna|sentinel/);
+const {hookEventName,additionalContext} = JSON.parse(actualTurn).hookSpecificOutput;
+assert.equal(hookEventName,'UserPromptSubmit');
+assert.match(additionalContext,/first reusable correction.*preferred names.*ask once.*Skip one-offs.*No lookup or save.*review_agent_lesson.*saved_privately/);
+
 // Claude Desktop installs in Application Support. Archives may lose execute bits.
 const hookTest = fs.mkdtempSync(path.join(os.tmpdir(), 'Tukido hook '));
 try {
